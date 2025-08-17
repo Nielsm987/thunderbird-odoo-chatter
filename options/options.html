@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odoo Chatter Integration - Settings</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🔗 Odoo Chatter Integration</h1>
+            <p>Configure your Odoo connection to automatically log emails to partner chatter</p>
+        </header>
+
+        <main>
+            <form id="settingsForm">
+                <section class="settings-section">
+                    <h2>Odoo Server Configuration</h2>
+
+                    <div class="form-group">
+                        <label for="odooUrl">Odoo Server URL</label>
+                        <input type="url" id="odooUrl" name="odooUrl" placeholder="https://your-odoo-server.com"
+                            required>
+                        <small>The full URL to your Odoo server (including https://)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="odooDatabase">Database Name</label>
+                        <input type="text" id="odooDatabase" name="odooDatabase" placeholder="your-database-name"
+                            required>
+                        <small>The name of your Odoo database</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="odooUsername">Username</label>
+                        <input type="text" id="odooUsername" name="odooUsername" placeholder="your-username" required>
+                        <small>Your Odoo username (email address)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="authMethod">Authentication Method</label>
+                        <select id="authMethod" name="authMethod" required>
+                            <option value="password">Username & Password</option>
+                            <option value="api_key">API Key</option>
+                        </select>
+                        <small>Choose how to authenticate with Odoo</small>
+                    </div>
+
+                    <div class="form-group" id="passwordGroup">
+                        <label for="odooPassword">Password</label>
+                        <input type="password" id="odooPassword" name="odooPassword" placeholder="your-password">
+                        <small>Your Odoo password</small>
+                    </div>
+
+                    <div class="form-group" id="apiKeyGroup" style="display: none;">
+                        <label for="odooApiKey">API Key</label>
+                        <input type="password" id="odooApiKey" name="odooApiKey" placeholder="your-api-key">
+                        <small>Your Odoo API key (more secure than password)</small>
+                    </div>
+                </section>
+
+                <section class="settings-section">
+                    <h2>Notification Settings</h2>
+
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="notifyUnknownSenders" name="notifyUnknownSenders">
+                            <span class="checkmark"></span>
+                            Notify when sender is not found in Odoo
+                        </label>
+                        <small>Show a notification when an email sender doesn't have a corresponding partner in
+                            Odoo</small>
+                    </div>
+                </section>
+
+                <section class="settings-section">
+                    <h2>Test Connection</h2>
+                    <p>Test your Odoo connection to make sure everything is configured correctly.</p>
+
+                    <button type="button" id="testConnection" class="btn btn-secondary">
+                        <span class="btn-text">Test Connection</span>
+                        <span class="btn-spinner" style="display: none;">⟳</span>
+                    </button>
+
+                    <div id="testResult" class="test-result" style="display: none;"></div>
+                </section>
+
+                <section class="settings-section">
+                    <div class="form-actions">
+                        <button type="submit" id="saveSettings" class="btn btn-primary">
+                            <span class="btn-text">Save Settings</span>
+                            <span class="btn-spinner" style="display: none;">⟳</span>
+                        </button>
+                        <button type="button" id="resetSettings" class="btn btn-danger">Reset to Defaults</button>
+                    </div>
+                </section>
+            </form>
+        </main>
+
+        <footer>
+            <div class="status-message" id="statusMessage" style="display: none;"></div>
+            <p class="version-info">Version 1.0.0 | <a href="#" id="aboutLink">About</a></p>
+        </footer>
+    </div>
+
+    <!-- About Modal -->
+    <div id="aboutModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>About Odoo Chatter Integration</h2>
+            <p>This Thunderbird extension automatically logs incoming emails to the chatter of corresponding partners in
+                your Odoo database.</p>
+
+            <h3>How it works:</h3>
+            <ol>
+                <li>When you receive an email, the extension extracts the sender's email address</li>
+                <li>It searches your Odoo database for a partner with that email address</li>
+                <li>If found, it posts the email content to that partner's chatter</li>
+                <li>You get a notification confirming the action</li>
+            </ol>
+
+            <h3>Requirements:</h3>
+            <ul>
+                <li>Odoo server with API access enabled</li>
+                <li>Valid Odoo user credentials</li>
+                <li>Partners in Odoo with email addresses configured</li>
+            </ul>
+
+            <p><strong>Privacy:</strong> Your Odoo credentials are stored locally in Thunderbird and are never
+                transmitted to third parties.</p>
+        </div>
+    </div>
+
+    <script src="../js/odoo-api.js"></script>
+    <script src="options.js"></script>
+</body>
+
+</html>
