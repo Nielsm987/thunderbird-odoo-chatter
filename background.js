@@ -242,19 +242,32 @@ function formatChatterMessage(fullMessage, messageInfo) {
     }
   }
   
-  return `
-📧 **Email logged via Thunderbird**
-
-**Subject:** ${subject}
-**From:** ${sender}
-**Date:** ${date}
-
-**Content:**
-${content || "No content available"}
-
----
-*Manually logged by Odoo Chatter Integration*
+  // Convert to HTML format for Odoo chatter (preserves line breaks)
+  const htmlMessage = `
+<p><strong>📧 Email logged via Thunderbird</strong></p>
+<p><strong>Subject:</strong> ${escapeHtml(subject)}</p>
+<p><strong>From:</strong> ${escapeHtml(sender)}</p>
+<p><strong>Date:</strong> ${escapeHtml(date)}</p>
+<p><strong>Content:</strong></p>
+<div style="white-space: pre-wrap; font-family: monospace; background-color: #f8f9fa; padding: 10px; border-left: 3px solid #007cba;">
+${escapeHtml(content || "No content available").replace(/\n/g, '<br>')}
+</div>
+<hr>
+<p><em>Manually logged by Odoo Chatter Integration</em></p>
   `.trim();
+  
+  return htmlMessage;
+}
+
+// Helper function to escape HTML characters
+function escapeHtml(text) {
+  if (typeof text !== 'string') return text;
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 // Enhanced content extraction function

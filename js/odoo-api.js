@@ -749,7 +749,7 @@ class OdooAPI {
       // Create a message in the chatter with simplified data structure
       const messageData = {
         body: message,
-        message_type: 'comment',
+        message_type: 'notification', // Changed from 'comment' to 'notification' (shows as note)
         model: 'res.partner',
         res_id: partnerId
         // Removed subtype_xmlid as it's not a valid field
@@ -772,7 +772,7 @@ class OdooAPI {
             [partnerId], // partner IDs
             {
               body: message,
-              message_type: 'comment'
+              message_type: 'notification' // Changed to notification for notes
             }
           ]);
           console.log('📝 ✅ Successfully posted via message_post, result:', postResult);
@@ -784,7 +784,8 @@ class OdooAPI {
           const minimalMessageData = {
             body: message,
             model: 'res.partner',
-            res_id: partnerId
+            res_id: partnerId,
+            message_type: 'notification' // Keep as notification
           };
           
           console.log('📝 Trying minimal message data:', minimalMessageData);
